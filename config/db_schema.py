@@ -171,6 +171,6 @@ def create_all_tables():
     create_stake_transactions_table()
     create_game_records_table()
     create_pause_records_table()
-    create_bet_table()
     create_betting_strategies_table()
+    create_bet_table()
     db.get_connection().commit()

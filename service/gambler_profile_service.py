@@ -69,11 +69,18 @@ class GamblerProfileService:
         self.connection.commit()
         return True
     
-    def update_betting_preferences(self, gambler_id, min_bet_amount, max_bet_amount, strategy, auto_play, session_limit):
-        if not self.get_betting_preferences(gambler_id):
-            return False
-        query = '''UPDATE betting_preferences SET min_bet = %s, max_bet = %s, strategy = %s, auto_play = %s, session_limit = %s WHERE gambler_id = %s'''
-        self.cursor.execute(query, (min_bet_amount, max_bet_amount, strategy, auto_play, session_limit, gambler_id))
+    def get_current_stake(self, gambler_id):
+        query = '''SELECT current_stake FROM gamblers WHERE id = %s'''
+        self.cursor.execute(query, (gambler_id,))
+        result = self.cursor.fetchone()
+        if result:
+            return result[0]
+        return None
+    
+    def update_current_stake(self, gambler_id, new_stake):
+        query = '''UPDATE gamblers SET current_stake = %s WHERE id = %s'''
+        self.cursor.execute(query, (new_stake, gambler_id))
         self.connection.commit()
+        return True
 
 gambler_profile_service = GamblerProfileService()
