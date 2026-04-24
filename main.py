@@ -1,5 +1,6 @@
 from config.db_schema import create_all_tables
 from service.gambler_profile_service import gambler_profile_service
+from service.stake_service import stake_service
 
 if __name__ == "__main__":
     create_all_tables()
